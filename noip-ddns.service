@@ -1,0 +1,28 @@
+[Unit]
+Description=No-IP IPv6 DDNS Update Service
+Documentation=https://www.noip.com/support/knowledgebase/ddns-api/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/code/github/ddns/noip-ddns-monitor.sh
+WorkingDirectory=/code/github/ddns
+Restart=always
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/code/github/ddns
+
+# 环境变量
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

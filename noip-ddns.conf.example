@@ -1,0 +1,14 @@
+# No-IP IPv6 DDNS 配置文件示例
+# 复制此文件为 noip-ddns.conf 并填入你的实际信息
+
+# No-IP 认证信息
+NOIP_USERNAME="example_user"           # 替换为你的No-IP用户名
+NOIP_PASSWORD="example_password123"     # 替换为你的No-IP密码或DDNS密钥
+
+# 要更新的域名
+NOIP_HOSTNAME="myserver.ddns.net"      # 替换为你的No-IP域名
+
+# 可选配置
+LOG_LEVEL="INFO"                       # 日志级别：DEBUG, INFO, WARN, ERROR
+TIMEOUT=30                             # 网络请求超时时间（秒）
+RETRY_COUNT=3                          # 失败重试次数
